@@ -192,3 +192,17 @@ function readFront(sil, L, cm) {
   const tilt = Math.atan2(L[11].y - L[12].y, Math.abs(L[11].x - L[12].x) * sil.asp) * 180 / Math.PI;
   return { neck: W(neck), waist: W(waist), hip: W(hip), sho: shW, tilt, rows: { neck: at(neck?.[2]), waist: at(waist?.[2]), hip: at(hip?.[2]) }, lines: { sho: sh, waist, hip } };
 }
+
+/* ---------- suplementos ---------- */
+// Devuelve [nombre, veredicto, texto] según objetivo y dieta. Ninguno es necesario para avanzar.
+function supplements(p, plan) {
+  const dairy = !(p.avoid || []).includes('lacteo') && p.diet !== 'vegana', soy = !(p.avoid || []).includes('soja'), L = [];
+  L.push(['Creatina monohidrato', 'La que más compensa', 'De 3 a 5 g al día, todos los días y a cualquier hora, también los de descanso. Ayuda a ganar fuerza y músculo si entrenas. No hace falta fase de carga. La báscula puede subir de 0,5 a 2 kg las primeras semanas por agua en el músculo: no es grasa.']);
+  L.push(['Proteína en polvo', 'Solo si no llegas con la comida', `Tu meta es de ${plan.prot} g de proteína al día y el menú ya la busca sin batidos. Si un día te quedas corto, un cazo de unos 30 g aporta de 20 a 25 g. Te vale ${dairy ? 'la de suero' : soy ? 'una vegetal, de soja o de guisante con arroz' : 'una vegetal de guisante con arroz'}.`]);
+  if (p.diet === 'vegana') L.push(['Vitamina B12', 'Necesaria en dieta vegana', 'Sin alimentos animales no llegas con la comida. Pregunta la dosis en la farmacia o a tu médico.']);
+  else if (p.diet === 'vegetariana') L.push(['Vitamina B12', 'Conviene revisarla', 'En dieta vegetariana puede quedarse corta. Consulta si necesitas suplemento.']);
+  if (p.diet !== 'todo' || (p.avoid || []).includes('pescado')) L.push(['Omega 3', 'Opcional', 'Puede interesarte si no comes pescado. Hay versiones de algas.']);
+  L.push(['Cafeína', 'Opcional', 'Un café unos 45 minutos antes de entrenar puede ayudarte a rendir. Evítala por la tarde si te quita el sueño, y con ansiedad, tensión alta o problemas de corazón.']);
+  L.push(['Vitamina D y hierro', 'Solo con análisis', 'Tómalos si una analítica dice que te faltan. El hierro de más hace daño.']);
+  return L;
+}

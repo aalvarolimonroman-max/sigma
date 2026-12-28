@@ -111,8 +111,11 @@ function vista() {
   c.fillStyle = F.ink; c.font = '700 40px Gabarito,sans-serif'; c.textAlign = 'center'; c.fillText(`Hoy, ${kg(w)}`, 250, 52); c.fillText(`Con ${kg(vTo)}`, 710, 52); c.textAlign = 'start';
   const d = vTo - w, pl = makePlan(P, w, vTo, 1), sg = v => (v > 0 ? '+' : '') + n1(v) + '\u00a0kg'; $('vL').textContent = `Peso: ${kg(vTo)}`;
   $('vN').innerHTML = [[Math.round(to.bf) + '\u00a0%', 'grasa estimada'], [sg(to.dl), 'músculo y agua'], [sg(to.df), 'grasa']].map(([x, y]) => `<div><b>${x}</b><small>${y}</small></div>`).join('');
+  const ch = v => `${v < 0 ? 'pierde' : 'gana'} unos ${kg(Math.abs(v))}`;
+  $('vTxt').value = `Soy mayor de edad y la persona de esta foto soy yo. Edítala para simular cómo se vería mi cuerpo pasando de ${kg(w)} a ${kg(vTo)}, con ${P.height} cm de altura. En el cambio, mi cuerpo ${ch(to.dl)} de masa magra y ${ch(to.df)} de grasa, y queda en torno al ${Math.round(to.bf)} % de grasa corporal. ` + (d > 0 ? 'Reparte el músculo de forma natural entre hombros, pecho, espalda, brazos y piernas. ' : 'Reduce sobre todo cintura y abdomen, de forma natural. ') + 'Hazlo realista, sin exagerar y como resultado de meses de entrenamiento sin fármacos. Mantén mi cara, mi piel, mi pelo, mi altura, la postura, la ropa deportiva, la luz y el fondo.';
   const mon = pl.need / 4.35; $('vP').textContent = Math.abs(d) < 1 ? 'Mueve la barra para ver el cambio. La línea discontinua será tu silueta de hoy.' : `${d > 0 ? 'Ganar' : 'Perder'} ${kg(Math.abs(d))} a un ritmo sano lleva unas ${pl.need} semanas${mon > 3 ? `, unos ${Math.round(mon)} meses` : ''}. La línea discontinua es tu silueta de hoy.` + (d > 0 && mon > 14 ? ' El músculo se gana cada vez más despacio, así que puede tardar más.' : '');
 }
+$('vCopy').onclick = async () => { try { await navigator.clipboard.writeText($('vTxt').value); toast('Texto copiado'); } catch { $('vTxt').focus(); $('vTxt').select(); toast('Copia el texto seleccionado'); } };
 $('vW').oninput = e => { vTo = +e.target.value; vista(); };
 $('vGo').onclick = () => { P.target = vTo; const n = Math.abs(vTo - P.weight) < 1 ? 12 : makePlan(P, P.weight, vTo, 1).need; P.weeks = clamp(n, 4, 104); fields(); save(); goalPrev(); $('gBox').scrollIntoView(); };
 
@@ -204,6 +207,7 @@ function comida() {
   $('cP').textContent = { bajar: 'Comes algo menos de lo que gastas, con proteína alta para conservar músculo.', subir: 'Comes algo más de lo que gastas para poder ganar músculo.', recomponer: 'Comes casi lo que gastas, con proteína alta, para cambiar grasa por músculo.', mantener: 'Comes lo que gastas.' }[G.mode];
   $('cD').innerHTML = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d, i) => chip('radio', 'md', i, d, i === mDay)).join('');
   $('cM').innerHTML = menuDay(P, p, mDay, B.swaps).map((m, i) => `<div class="meal"><div><b>${m.name}</b><button class="link" data-w="${mDay}-${i}">Cambiar</button></div><ul>${m.items.map(([k, g]) => `<li>${amount(k, g)}</li>`).join('')}</ul><small>${num(Math.round(m.tot[0]))} kcal, ${Math.round(m.tot[1])} g de proteína</small></div>`).join('');
+  $('cX').innerHTML = supplements(P, p).map(([a, b, c]) => `<div class="tip"><b>${a}</b><br><small>${b}</small><p>${c}</p></div>`).join('');
   const T = {}; for (let d = 0; d < 7; d++) for (const m of menuDay(P, p, d, B.swaps)) for (const [k, g] of m.items) T[k] = (T[k] || 0) + g;
   $('cL').innerHTML = Object.entries(T).map(([k, g]) => `<li>${k === 'huevo' ? amount(k, g) : `${FOOD[k][0]}: ${g >= 1000 ? n1(g / 1000) + ' kg' : g + ' g'}`}</li>`).join('');
 }

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cara a cara</title>
+<meta name="claude:search" content="App gratuita en español de análisis facial y plan físico. La persona escanea su cara y recibe notas por zona, cortes de pelo y barbas dibujados sobre su cara, rutina y ejercicios animados. En Físico escanea su cuerpo, pone peso y objetivo, y recibe entreno con figuras animadas, menú con gramos y una estimación de su avance. Fondo rosa claro, líneas azul cobalto. Parecida a escáneres faciales, apps de gimnasio y contadores de calorías.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Mide las proporciones de tu cara, prueba cortes y barbas, y sigue un plan de entreno y comida. Gratis y sin cuenta."><meta name="theme-color" content="#ffc7ba">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--blush:light-dark(#ffc7ba,#3a1022);--bg:light-dark(#fff,#1c0711);--ink:light-dark(#2b0a1a,#ffe3da);--soft:light-dark(#6d4354,#d3a5a5);--line:light-dark(#ecd5d0,#4d2234);--blue:light-dark(#2036dc,#9aa8ff);--onblue:light-dark(#fff,#12061c);--figarm:light-dark(#9a5f72,#c98f9f);--figfar:light-dark(#cfa3a8,#7d4a5c);--card:light-dark(#fff2ee,#2b0c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:19px;line-height:1.2}
+p{margin:0;max-width:62ch}small,.s{font-size:14px;color:var(--soft)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(24px,4vw,52px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.in{max-width:1120px;margin:auto}.blush{background:var(--blush)}
+header{background:var(--blush);padding:max(8px,env(safe-area-inset-top,0px)) max(5vw,16px) 0}
+header>div{max-width:1120px;margin:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+header b{font:700 20px Gabarito,sans-serif}nav{display:flex;gap:4px}
+button,.btn,select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:12px;border:0;padding:10px 18px;cursor:pointer;color:var(--ink);background:none}
+nav button{padding:8px 12px}nav [aria-selected=true]{background:var(--ink);color:var(--blush)}
+.main{background:var(--blue);color:var(--onblue)}.alt{border:2px solid currentColor}
+.link{padding:8px 0;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;position:relative}.btn input{position:absolute;inset:0;opacity:0;width:100%;font-size:0;cursor:pointer}
+:focus-visible,.btn:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+select{border:2px solid var(--line);background:var(--bg);width:100%;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stackv{display:grid;gap:16px;align-content:start}
+.scan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stage{position:sticky;top:12px;display:grid;gap:10px;justify-items:center}
+.stage canvas{width:100%;max-width:440px;max-height:78vh;aspect-ratio:4/5;object-fit:contain;border-radius:20px;display:block}
+.empty .stage{position:static}.empty{align-items:center}
+.big{font-size:clamp(72px,12vw,112px);font-weight:700;letter-spacing:-.03em}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.top p{margin-top:6px}
+details{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,9.5em) 1fr 2.2em;gap:12px;align-items:center;min-height:50px;font-weight:600}
+summary::-webkit-details-marker{display:none}summary b{text-align:right;font:700 20px Gabarito,sans-serif}
+.bar{height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+details[open] .bar i{background:var(--blue)}
+.m{display:grid;gap:4px;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border-radius:12px;font-weight:400;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.m[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--blue)}
+.m span{display:flex;justify-content:space-between;gap:10px}.m em{font-style:normal;font-weight:600;white-space:nowrap}
+.rng{position:relative;height:8px;margin:6px 0;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.rng i{position:absolute;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,var(--blue) 45%,transparent)}
+.rng u{position:absolute;top:-4px;width:5px;height:16px;margin-left:-2px;border-radius:3px;background:var(--ink)}
+.warn{background:var(--bg);border-radius:14px;padding:14px 16px}.warn ul{margin:6px 0 0;padding-left:20px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,4vw,44px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g3 canvas,.cmp img{width:100%;border-radius:14px;display:block}
+.g3 figure,.cmp figure{margin:0}figcaption{font-size:14px;margin-top:6px}
+.tip{border-top:1px solid var(--line);padding:12px 0}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:26px;height:26px;margin:0;accent-color:var(--blue)}.chk b,.chk small{display:block}
+.chk:has(:checked) b{text-decoration:line-through;opacity:.65}
+.ex button{flex:none}.ex{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+label.f{display:grid;gap:6px;font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.d{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.d b{min-width:3.2em;text-align:right}
+svg{width:100%;height:240px;display:block}svg text{fill:var(--soft);font:14px Figtree,sans-serif}
+dialog{border:0;border-radius:22px;padding:20px;width:min(94vw,440px);max-height:94vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1c0711cc}
+.cam{position:relative;aspect-ratio:4/5;max-height:62vh;border-radius:16px;overflow:hidden;background:#1c0711;margin:0 auto}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.cam:after{content:"";position:absolute;inset:17% 25%;border:3px dashed #fff;border-radius:50%}
+.cam b{position:absolute;inset:0;display:grid;place-items:center;font:700 110px Gabarito,sans-serif;color:#fff;z-index:1}
+#exCv{width:min(100%,220px);aspect-ratio:5/6;margin:auto;display:block}#exT{font-size:64px;text-align:center}
+ol{margin:0;padding-left:22px}#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 18px;width:max-content;max-width:92vw;display:flex;gap:14px;align-items:center;z-index:9}
+#toast button{color:inherit;text-decoration:underline;padding:4px}
+#exT{line-height:1}.thumb{flex:none;width:76px;height:auto;aspect-ratio:5/6;border-radius:12px;background:var(--card)}.ex>div{flex:1}.ex .wide{width:104px;aspect-ratio:1}
+#exs{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.cam.body:after{inset:4% 30%;border-radius:40px}
+.sub{display:flex;gap:6px;overflow-x:auto;margin-top:20px}.sub button{flex:none;border:2px solid var(--ink)}.sub [aria-pressed=true]{background:var(--ink);color:var(--blush)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:14px;align-items:end}.form select{padding:10px 8px}
+.form input[type=number],#fKg,.kg{font:500 16px Figtree,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);font-weight:500}
+.chips :checked+span{background:var(--blue);border-color:var(--blue);color:var(--onblue)}.chips :focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.pick span{display:block;height:100%;padding:12px 14px}.pick label{position:relative}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px 14px}.nums b{display:block;font:700 34px/1 Gabarito,sans-serif}.nums small{display:block;margin-top:4px}
+.meal{border-top:1px solid var(--line);padding:14px 0}.meal ul{margin:6px 0 0;padding-left:20px}.meal>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#fHero{width:100%;max-width:400px;aspect-ratio:1;display:block;margin:auto}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:420px}.shots canvas{width:100%;border-radius:14px;display:block}
+#bCv{width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--card);display:block}
+@media(max-width:720px){nav{width:100%;justify-content:space-between}nav button{padding:8px 9px;font-size:15px}.scan{grid-template-columns:minmax(0,1fr)}.scan:not(.empty) .stage{top:0;z-index:2;background:var(--blush);padding:8px 0}.scan:not(.empty) .stage canvas{width:auto;height:40vh}.empty .stage canvas{max-width:290px}.empty .stage{order:-1}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+.nums{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+@media(max-width:720px){.ex .btn,.ex button{padding:8px 12px}}
+.lkg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}#lkCv{width:100%;border-radius:20px;display:block}#lkI>div{display:grid;gap:4px}
+.lks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.lk{padding:0 0 10px;text-align:left;border-radius:16px;overflow:hidden;background:var(--card);display:grid;align-content:start;font-weight:600;line-height:1.25}.lk canvas{width:100%;display:block}.lk span,.lk small{padding:8px 12px 0}.lk small{padding-top:2px;font-weight:400}.lk[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
+@media(max-width:720px){.lkg{grid-template-columns:minmax(0,1fr)}.lks{grid-template-columns:repeat(2,minmax(0,1fr))}#lkCv{max-width:320px;margin:auto}}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;padding:0;border:2px solid var(--line)}.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
+</style></head><body>
+<header><div><b>Cara a cara</b><nav role="tablist" aria-label="Secciones">
+<button role="tab" id="t-escaner">Cara</button><button role="tab" id="t-plan">Plan</button><button role="tab" id="t-fisico">Físico</button><button role="tab" id="t-progreso">Progreso</button></nav></div></header>
+
+<main>
+<section id="escaner">
+ <div class="band blush"><div class="in scan empty" id="scan">
+  <div class="stage"><canvas id="cv" width="880" height="1100" role="img" aria-label="Rostro con las líneas de medida"></canvas><div class="row" id="stB" hidden style="justify-content:center"><button class="link" id="mir"></button><button class="link" id="lin">Ocultar líneas</button></div></div>
+  <div class="stackv">
+   <div id="intro" class="stackv"><h1>Mide tu cara con una foto</h1>
+    <p>Recibes una nota por cada zona, las líneas de cada medida sobre tu foto y un plan diario. Gratis, sin cuenta.</p></div>
+   <div id="result" class="stackv" hidden>
+    <div class="top"><div class="big" id="total"></div><div><h2 id="rTitle"></h2><p id="rSub"></p></div></div>
+    <div class="warn" id="warn" hidden></div>
+    <div id="areas"></div></div>
+   <div id="busy" hidden role="status"><p id="busyT"></p><div class="bar"><i id="busyB" style="width:0"></i></div></div>
+   <p id="err" class="warn" role="alert" hidden></p>
+   <div class="row"><label class="btn main"><span id="pickT">Elegir foto</span><input type="file" id="file" accept="image/*"></label><button class="alt" id="camB">Usar cámara</button><button class="link" id="goL" hidden>Cortes y barba</button><button class="link" id="copy" hidden>Copiar informe</button></div>
+   <p class="s">De frente, cara relajada, luz pareja y sin gafas. La foto se analiza en tu dispositivo y no se envía a ningún sitio. Para mayores de 18 años.</p>
+  </div></div></div>
+ <div class="band" id="more" hidden><div class="in stackv" style="gap:44px">
+  <div class="stackv" id="looks"><h2 id="lkT"></h2><p id="lkP"></p>
+   <div class="form"><label class="f">Largo<select id="l-len"><option value="todos">Todos</option><option value="corto">Corto</option><option value="medio">Medio</option><option value="largo">Largo</option></select></label><label class="f">Tipo de pelo<select id="l-type"><option value="l">Liso</option><option value="o">Ondulado</option><option value="r">Rizado</option><option value="a">Afro</option></select></label><label class="f">Color<select id="l-color"><option value="negro">Negro</option><option value="castano">Castaño</option><option value="claro">Castaño claro</option><option value="rubio">Rubio</option><option value="rojo">Pelirrojo</option><option value="cano">Canoso</option></select></label><div class="chips"><label><input type="checkbox" id="l-beard"><span>Ver barbas</span></label></div></div>
+   <div class="sw" id="l-skin" role="group" aria-label="Tono de piel"></div>
+   <div class="lkg"><div class="stackv"><canvas id="lkCv" width="720" height="900" role="img" aria-label="Dibujo de tu cara con el corte elegido"></canvas><div id="lkI" class="stackv"></div></div>
+   <div class="stackv"><h3>Pelo</h3><div class="lks" id="lkH"></div><div id="lkBw" class="stackv"><h3>Barba</h3><div class="lks" id="lkB"></div></div><div><button class="alt" id="lkM"></button></div></div></div></div>
+  <div><h2 style="margin-bottom:14px">Más ideas de estilo</h2><div id="tips"></div></div>
+  <details><summary style="grid-template-columns:1fr">Montaje de simetría</summary><p style="margin-bottom:12px">No es tu aspecto real. Las dos últimas imágenes repiten un solo lado de la cara, por eso parecen otra persona.</p>
+   <div class="g3"><figure><canvas id="s0"></canvas><figcaption>Tu foto</figcaption></figure><figure><canvas id="s1"></canvas><figcaption>Lado izquierdo de la foto</figcaption></figure><figure><canvas id="s2"></canvas><figcaption>Lado derecho de la foto</figcaption></figure></div></details>
+ </div></div>
+ <div class="band"><div class="in stackv"><h2>Qué significa la nota</h2><p id="how"></p><p>La nota no mide si alguien es atractivo ni es un diagnóstico. El ángulo, la lente y la luz la cambian, sobre todo en simetría y piel.</p></div></div>
+</section>
+
+<section id="plan" hidden>
+ <div class="band blush"><div class="in g2" style="align-items:end"><div class="stackv"><h1>Tu plan de hoy</h1><p id="pSub"></p><div class="bar"><i id="pBar"></i></div><p id="pCount" style="font-weight:600"></p></div>
+  <div class="g2" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><label class="f">Tipo de piel<select id="skin"><option value="normal">Normal</option><option value="seca">Seca</option><option value="grasa">Grasa</option><option value="sensible">Sensible</option></select></label>
+  <label class="f">Ejercicio al día<select id="min"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option></select></label>
+  <label class="f">Zona principal<select id="focus"></select></label></div></div></div>
+ <div class="band"><div class="in g2"><div><h2 style="margin-bottom:12px">Mañana</h2><div id="am"></div></div><div><h2 style="margin-bottom:12px">Noche</h2><div id="pm"></div></div></div></div>
+ <div class="band" style="padding-top:0"><div class="in stackv"><h2>Ejercicios</h2><p>Los ejercicios trabajan músculo, tensión y postura. No cambian los huesos, y la evidencia sobre su efecto visible es limitada.</p><div id="exs" class="g2" style="row-gap:0"></div><p class="s">Prueba un producto nuevo cada vez. Si estás embarazada, tomas medicación o tienes un problema de piel, consulta antes. Para cualquier ejercicio que duela.</p></div></div>
+</section>
+
+<section id="fisico" hidden>
+ <div class="band blush"><div class="in">
+  <div class="g2" id="fIntro" style="align-items:center"><canvas id="fHero" width="800" height="800" role="img" aria-label="Figura haciendo una sentadilla"></canvas><div class="stackv"><h1>Tu físico, con plan y fecha</h1><p>Pon tus datos, escanea tu cuerpo y elige objetivo. Te digo qué entrenar, qué comer y cómo vas.</p><div><button class="main" id="fStart">Empezar</button></div></div></div>
+  <div id="fHead" hidden><h1 id="fT"></h1><p id="fP" style="margin-top:12px"></p><div class="bar" style="margin-top:16px"><i id="fBar"></i></div><p id="fBt" style="margin-top:8px;font-weight:600"></p></div>
+  <div class="sub" id="fSub" hidden><button data-s="hoy">Hoy</button><button data-s="entreno">Entreno</button><button data-s="comida">Comida</button><button data-s="avance">Avance</button><button data-s="datos">Mis datos</button></div>
+ </div></div>
+ <div class="band" id="f-datos"><div class="in stackv" style="gap:36px">
+  <div class="g2"><div class="stackv"><h2>Tus datos</h2><div class="form">
+    <label class="f">Sexo (fórmulas)<select id="p-sex"><option value="h">Hombre</option><option value="m">Mujer</option></select></label>
+    <label class="f">Edad<input type="number" id="p-age" min="18" max="90" inputmode="numeric" placeholder="años"></label>
+    <label class="f">Altura<input type="number" id="p-height" min="130" max="220" inputmode="numeric" placeholder="cm"></label>
+    <label class="f">Peso<input type="number" id="p-weight" min="35" max="250" step="0.1" inputmode="decimal" placeholder="kg"></label>
+    <label class="f">Tu día a día<select id="p-act"><option value="baja">Casi siempre sentado</option><option value="media">De pie a ratos</option><option value="alta">Trabajo físico</option></select></label>
+    <label class="f">Experiencia<select id="p-level"><option value="nuevo">Empiezo ahora</option><option value="medio">Más de 6 meses</option><option value="avanzado">Más de 2 años</option></select></label>
+    <label class="f">Días de entreno<select id="p-days"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label class="f">Dónde entrenas<select id="p-place"><option value="c">Casa, sin material</option><option value="m">Con mancuernas</option><option value="g">Gimnasio</option></select></label>
+    <label class="f">Alimentación<select id="p-diet"><option value="todo">Como de todo</option><option value="vegetariana">Vegetariana</option><option value="vegana">Vegana</option></select></label></div>
+   <fieldset><legend>No puedo comer</legend><div class="chips" id="p-avoid"></div></fieldset>
+   <fieldset><legend>Me molesta</legend><div class="chips" id="p-pain"></div></fieldset>
+   <label class="chk" style="border:0"><input type="checkbox" id="p-med"><span><b style="text-decoration:none">Tengo una enfermedad, estoy en embarazo o lactancia, o tengo o tuve un trastorno alimentario</b></span></label></div>
+  <div class="stackv"><h2>Escáner de cuerpo</h2><p>Dos fotos, de frente y de lado: cuerpo entero, ropa ajustada, brazos algo separados y fondo despejado. Se analizan en tu dispositivo.</p>
+   <div class="shots"><canvas id="shF" width="360" height="480" role="img" aria-label="Foto de frente"></canvas><canvas id="shL" width="360" height="480" role="img" aria-label="Foto de lado"></canvas></div>
+   <div id="bBusy" hidden role="status"><p id="bBusyT"></p><div class="bar"><i id="bBusyB" style="width:0"></i></div></div><p class="warn" style="background:var(--card)" id="bErr" role="alert" hidden></p>
+   <div class="row"><label class="btn main">Foto de frente<input type="file" id="bf" accept="image/*"></label><label class="btn alt">Foto de lado<input type="file" id="bl" accept="image/*"></label></div>
+   <div class="row"><button class="link" id="bcf">Cámara, de frente</button><button class="link" id="bcl">Cámara, de lado</button><button class="link" id="bDel" hidden>Quitar fotos</button></div>
+   <div class="nums" id="bNums"></div><p class="s" id="bHow"></p>
+   <details><summary style="grid-template-columns:1fr">Tengo cinta métrica (más preciso)</summary><div class="form" style="padding:8px 0 16px"><label class="f">Cuello<input type="number" id="t-neck" min="20" max="70" step="0.5" placeholder="cm"></label><label class="f">Cintura<input type="number" id="t-waist" min="45" max="200" step="0.5" placeholder="cm"></label><label class="f">Cadera<input type="number" id="t-hip" min="60" max="200" step="0.5" placeholder="cm"></label></div></details></div></div>
+  <div class="stackv" id="gBox"><h2>Tu objetivo</h2><div class="pick chips" id="p-phys" role="radiogroup" aria-label="Físico deseado"></div>
+   <div class="form" style="max-width:520px"><label class="f">Peso objetivo<input type="number" id="p-target" step="0.5" inputmode="decimal"></label><label class="f">Plazo en semanas<input type="number" id="p-weeks" min="4" max="104" inputmode="numeric"></label></div>
+   <p id="gPrev" aria-live="polite" style="font-weight:600"></p><p id="gNote"></p><div><button class="main" id="gGo">Crear mi plan</button></div></div>
+  <p class="s">Son estimaciones generales para adultos sanos. No sustituyen a un médico, nutricionista o entrenador. Si algo duele o te mareas, para.</p></div></div>
+ <div class="band" id="f-hoy" hidden><div class="in g2"><div class="stackv"><h2 id="hD">Hoy</h2><fieldset><legend>¿Has seguido la comida?</legend><div class="chips" id="hFood"></div></fieldset>
+   <div id="hTr"></div><label class="f" style="max-width:220px">Peso de hoy, si te has pesado<input type="number" id="fKg" min="35" max="250" step="0.1" inputmode="decimal" placeholder="kg"></label><div class="row"><button class="alt" id="hKg">Guardar peso</button><button class="link" id="hY">Apuntar ayer</button></div></div>
+  <div class="stackv"><h2>Lo que toca</h2><div class="nums" id="hN"></div><div id="hM"></div></div></div></div>
+ <div class="band" id="f-entreno" hidden><div class="in stackv"><h2>Tu semana de entreno</h2><p id="eP"></p><div class="chips" id="eS"></div><div id="eL" class="g2" style="row-gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"></div><div><button class="main" id="eDone"></button></div></div></div>
+ <div class="band" id="f-comida" hidden><div class="in stackv"><h2>Qué comer</h2><div class="nums" id="cN"></div><p id="cP"></p><div class="chips" id="cD"></div><div class="g2" style="row-gap:0" id="cM"></div><details><summary style="grid-template-columns:1fr">Lista de la compra de la semana</summary><ul id="cL" style="columns:2 180px;margin:0 0 16px;padding-left:20px"></ul></details><p class="s">Pesos en crudo. Las calorías son aproximadas. Bebe agua según la sed y reparte la fruta o la verdura como prefieras.</p></div></div>
+ <div class="band" id="f-avance" hidden><div class="in stackv"><h2 id="aT"></h2><p id="aP"></p><svg id="aC" role="img" aria-label="Peso previsto, estimado y real"></svg><div class="nums" id="aN"></div><div class="warn" id="aA" style="background:var(--card)" hidden></div><div class="g2"><div><h3 style="margin-bottom:8px">Pesos guardados</h3><div id="aW"></div></div><div><h3 style="margin-bottom:8px">Escaneos de cuerpo</h3><div id="aS"></div></div></div></div></div>
+</section>
+
+<section id="progreso" hidden>
+ <div class="band blush"><div class="in stackv"><h1 id="gT"></h1><p id="gP"></p><label class="f" style="max-width:260px" id="gL">Ver<select id="gA"></select></label><svg id="chart" role="img" aria-label="Evolución de la nota"></svg></div></div>
+ <div class="band" id="gMore"><div class="in g2"><div class="stackv"><h2>Comparar fotos</h2><div class="cmp"><figure><label class="f">Antes<select id="cA"></select></label><img id="iA" alt="Foto anterior" style="margin-top:8px"></figure><figure><label class="f">Después<select id="cB"></select></label><img id="iB" alt="Foto posterior" style="margin-top:8px"></figure></div></div>
+  <div><h2 style="margin-bottom:12px">Cambio por zona</h2><div id="diff"></div><p class="s" style="margin-top:12px">Los cambios pequeños suelen venir de la luz o del ángulo. Repite siempre en el mismo sitio.</p></div></div></div>
+ <div class="band" style="padding-top:0"><div class="in stackv"><h2>Tus escaneos</h2><div id="list"></div><p class="s">Se guardan solo en este navegador. Si borras sus datos, se pierden: guarda una copia de vez en cuando.</p>
+  <div class="row"><button class="alt" id="save" hidden>Guardar copia</button><label class="btn alt">Recuperar copia<input type="file" id="load" accept=".json,application/json"></label></div></div></div>
+</section>
+<footer class="band blush"><div class="in"><details><summary style="grid-template-columns:1fr">Privacidad y uso</summary><div class="stackv" style="padding:6px 0 18px;gap:10px"><p>Las fotos, medidas, pesos y planes se quedan en este navegador. La app no tiene cuentas, anuncios ni servidor que reciba tus datos. La tipografía se descarga de Google Fonts.</p><p>Para borrar todo, borra los datos de este sitio en tu navegador. Para llevarlo a otro dispositivo, usa "Guardar copia" en Progreso.</p><p>Es para mayores de 18 años y para tus propias fotos. Las notas y los planes son estimaciones generales, no un consejo médico ni una valoración de tu atractivo.</p><p>Usa MediaPipe, de Google, con licencia Apache 2.0.</p></div></details></div></footer>
+</main>
+
+<dialog id="camD"><div class="stackv"><div class="cam" id="camBox"><video id="vid" playsinline muted></video><b id="cnt"></b></div><p id="camP"></p><div class="row"><button class="main" id="shot">Hacer foto</button><button id="camX">Cerrar</button></div></div></dialog>
+<dialog id="exD"><div class="stackv"><h2 id="exN"></h2><canvas id="exCv" width="440" height="528" role="img" aria-label="Ejemplo animado del ejercicio"></canvas><p id="exPh" style="text-align:center;font-weight:600;max-width:none"></p><ol id="exS"></ol><div class="big" id="exT" role="timer"></div><p id="exR" style="text-align:center;max-width:none" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="main" id="exGo">Empezar</button><button id="exX">Cerrar</button></div></div></dialog>
+<dialog id="bD"><div class="stackv"><h2 id="bN"></h2><canvas id="bCv" width="800" height="600" role="img" aria-label="Ejemplo animado del ejercicio"></canvas><p id="bPh" style="text-align:center;font-weight:600;max-width:none"></p><ol id="bS"></ol><p id="bE"></p><p id="bR" style="font-weight:600"></p><label class="f" id="bKgL" style="max-width:200px">Peso que has usado<input class="kg" type="number" id="bKg" min="0" max="500" step="0.5" inputmode="decimal" placeholder="kg"></label><div class="row"><button class="main" id="bRest"></button><button id="bX">Cerrar</button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="mesh.js"></script><script src="measure.js"></script><script src="plan.js"></script><script src="fig.js"></script><script src="body.js"></script><script src="cuts.js"></script><script src="app.js"></script><script src="fisico.js"></script>
+</body></html>

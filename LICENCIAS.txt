@@ -1,0 +1,2 @@
+Cara a cara incluye MediaPipe Tasks Vision (vision.js, wasm.js, wasm.wasm), los modelos Face Landmarker (face.task) y Pose Landmarker (pose.task), y datos del modelo canonico de cara (mesh.js).
+Copyright The MediaPipe Authors. Licencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0

@@ -25,5 +25,6 @@ Después abre `http://localhost:8000`.
 | `cuts.js` | Cortes de pelo y barbas |
 | `plan.js`, `fig.js` | Rutinas y ejemplos animados |
 | `body.js`, `fisico.js` | Modo Físico: cálculos y pantallas |
+| `avatar.js` | Figura dibujada con otro peso |
 | `sw.js`, `app.webmanifest` | Instalación y uso sin conexión |
 | `vision.js`, `wasm.*`, `*.task` | MediaPipe y sus modelos (ver `LICENCIAS.txt`) |

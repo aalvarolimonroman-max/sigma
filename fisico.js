@@ -44,7 +44,7 @@ function nums() {
 // Une frente y lado. Las anchuras se guardan como fracción de la altura del cuerpo.
 function merge() {
   const f = B.shots.front.m, s = B.shots.side?.m, H = P.height || 170, man = P.sex === 'h';
-  const D = { neck: 1, waist: man ? .78 : .74, hip: man ? .74 : .72 }, o = { side: !!s, tilt: f.tilt, sho: f.sho * H, wWaist: f.waist * H };
+  const D = { neck: 1, waist: man ? .78 : .74, hip: man ? .74 : .72 }, o = { side: !!s, tilt: f.tilt, sho: f.sho * H, wWaist: f.waist * H, wHip: f.hip * H };
   for (const k of ['neck', 'waist', 'hip']) { const w = f[k] * H, d = s && s[k] > f[k] * .5 && s[k] < f[k] * 1.5 ? s[k] * H : w * D[k]; o[k] = ellipse(w, d); }
   return o;
 }
@@ -99,8 +99,26 @@ const err = t => { $('bErr').textContent = t; $('bErr').hidden = false; };
 for (const [id, cam, k] of [['bf', 'bcf', 'front'], ['bl', 'bcl', 'side']]) { const go = (...a) => shoot(k, ...a); $(id).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f, go, err); }; $(cam).onclick = () => openCam(go, err, true); }
 $('bDel').onclick = () => { const old = B.shots; B.shots = {}; save(); nums(); goalPrev(); toast('Fotos quitadas', 'Deshacer', () => { B.shots = old; save(); nums(); goalPrev(); }); };
 
+/* ---------- figura con otro peso ---------- */
+let vTo = null, vFor = '';
+function vista() {
+  const ok = ready() && !P.med; $('vBox').hidden = !ok; if (!ok) return;
+  const w = P.weight, m = scan(), bf = bodyFat(P, m).v, [a, b] = targetLimits(P), lo = Math.min(a, w), hi = Math.max(b, w), key = [w, P.height, P.phys, P.target, P.sex].join();
+  const r = $('vW'); r.min = Math.floor(lo); r.max = Math.ceil(hi); if (key !== vFor) { vFor = key; vTo = P.target || suggest(P, bf, P.phys); } vTo = clamp(vTo, +r.min, +r.max); r.value = vTo;
+  const now = bodyShape(P, m, bf), to = projectBody(P, now, bf, vTo, P.level), cv = $('vCv'), c = cv.getContext('2d'), L = S.prefs.look || {}, skin = [[250, 224, 205], [240, 203, 178], [226, 182, 150], [205, 156, 120], [178, 126, 90], [146, 97, 67], [112, 72, 50], [78, 50, 38]][L.skin ?? 3];
+  const col = { skin: `rgb(${skin})`, shade: `rgb(${skin.map(v => Math.round(v * .62))})`, hair: COLORS[L.color || 'castano'][0], wear: '#2036dc' }, F = figCols();
+  c.clearRect(0, 0, 960, 1080); drawBody(c, now, 250, 90, 940, { ...col, wear: F.arm }); drawBody(c, to, 710, 90, 940, col); if (Math.abs(vTo - w) >= 1) drawBody(c, now, 710, 90, 940, col, F.ink);
+  c.fillStyle = F.ink; c.font = '700 40px Gabarito,sans-serif'; c.textAlign = 'center'; c.fillText(`Hoy, ${kg(w)}`, 250, 52); c.fillText(`Con ${kg(vTo)}`, 710, 52); c.textAlign = 'start';
+  const d = vTo - w, pl = makePlan(P, w, vTo, 1), sg = v => (v > 0 ? '+' : '') + n1(v) + '\u00a0kg'; $('vL').textContent = `Peso: ${kg(vTo)}`;
+  $('vN').innerHTML = [[Math.round(to.bf) + '\u00a0%', 'grasa estimada'], [sg(to.dl), 'músculo y agua'], [sg(to.df), 'grasa']].map(([x, y]) => `<div><b>${x}</b><small>${y}</small></div>`).join('');
+  const mon = pl.need / 4.35; $('vP').textContent = Math.abs(d) < 1 ? 'Mueve la barra para ver el cambio. La línea discontinua será tu silueta de hoy.' : `${d > 0 ? 'Ganar' : 'Perder'} ${kg(Math.abs(d))} a un ritmo sano lleva unas ${pl.need} semanas${mon > 3 ? `, unos ${Math.round(mon)} meses` : ''}. La línea discontinua es tu silueta de hoy.` + (d > 0 && mon > 14 ? ' El músculo se gana cada vez más despacio, así que puede tardar más.' : '');
+}
+$('vW').oninput = e => { vTo = +e.target.value; vista(); };
+$('vGo').onclick = () => { P.target = vTo; const n = Math.abs(vTo - P.weight) < 1 ? 12 : makePlan(P, P.weight, vTo, 1).need; P.weeks = clamp(n, 4, 104); fields(); save(); goalPrev(); $('gBox').scrollIntoView(); };
+
 /* ---------- objetivo ---------- */
 function goalPrev() {
+  vista();
   const ok = ready() && !P.med; $('gBox').hidden = !ready() && !P.med; $('gGo').hidden = !ok; $('gGo').textContent = B.goal ? 'Rehacer mi plan desde hoy' : 'Crear mi plan';
   if (P.med) { $('gPrev').textContent = 'Con lo que has marcado no te doy calorías ni metas de peso.'; $('gNote').textContent = 'Habla antes con tu médico o nutricionista para que el plan sea seguro. Los ejemplos de ejercicios y el escáner de cara siguen disponibles.'; return; }
   if (!ready()) return;

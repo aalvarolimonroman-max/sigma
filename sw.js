@@ -1,7 +1,7 @@
 // Primero la red, y la copia guardada si no hay conexión. Los modelos pesados se guardan al usarlos.
-const C = 'cara-a-cara-1', BIG = /\.(task|wasm)$/;
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'mesh.js', 'measure.js', 'plan.js', 'fig.js', 'body.js', 'cuts.js', 'app.js', 'fisico.js']))); });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+const C = 'cara-a-cara-2', BIG = /\.(task|wasm)$/;
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'mesh.js', 'measure.js', 'plan.js', 'fig.js', 'body.js', 'avatar.js', 'cuts.js', 'app.js', 'fisico.js']))); });
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith((async () => {
